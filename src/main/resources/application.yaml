@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: bank_rest
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankcards
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    default-schema: public
+
+
+jwt:
+  secret: "???-?????-?????????-????-???-jwt-??????-????-???????-32-???????"
+  expiration: 3600000
+
+server:
+  port: 8080
+  servlet:
+    context-path: /bank
+
+jasypt:
+  encryptor:
+    password: mySecretPassword123
+    algorithm: PBEWITHHMACSHA512ANDAES_256
+    key-obtention-iterations: 1000
+    pool-size: 1
+    salt-generator-classname: org.jasypt.salt.RandomSaltGenerator
+    iv-generator-classname: org.jasypt.iv.RandomIvGenerator
+    string-output-type: base64
+
