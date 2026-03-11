@@ -22,9 +22,28 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     default-schema: public
 
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+    swagger-ui:
+      path: /swagger-ui.html
+      enabled: true
+      try-it-out-enabled: true
+      persist-authorization: true
+      disable-swagger-default-url: true
+      url: /v3/api-docs
+      config-url: /v3/api-docs/swagger-config
+      use-root-path: false
+    show-actuator: false
+    default-produces-media-type: application/json
+    paths-to-match: /**
+    persist-authorization: true
+
+
+
 
 jwt:
-  secret: "???-?????-?????????-????-???-jwt-??????-????-???????-32-???????"
+  secret: "secretsecretsecretsecretsecretsecretsecretsecret"
   expiration: 3600000
 
 server:
@@ -35,10 +54,24 @@ server:
 jasypt:
   encryptor:
     password: mySecretPassword123
-    algorithm: PBEWITHHMACSHA512ANDAES_256
+    algorithm: PBEWithMD5AndDES
     key-obtention-iterations: 1000
     pool-size: 1
-    salt-generator-classname: org.jasypt.salt.RandomSaltGenerator
-    iv-generator-classname: org.jasypt.iv.RandomIvGenerator
     string-output-type: base64
+
+logging:
+  level:
+    org.springframework: DEBUG
+    org.springdoc: DEBUG
+    ru.gorshkov.bank_rest: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.transaction: DEBUG
+    org.springframework.orm.jpa: DEBUG
+  file:
+    name: logs/application.log
+    path: logs
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
 

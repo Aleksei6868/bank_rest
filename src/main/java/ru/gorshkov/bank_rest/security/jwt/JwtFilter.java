@@ -14,6 +14,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import ru.gorshkov.bank_rest.entity.User;
 import ru.gorshkov.bank_rest.repository.UserRepository;
+import ru.gorshkov.bank_rest.service.UserService;
+
 import java.io.IOException;
 
 @Slf4j
@@ -22,7 +24,7 @@ import java.io.IOException;
 public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
-    private final UserRepository userRepository;
+    private final UserService userService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -37,8 +39,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-            User user = userRepository.findUserById(jwtService.getUserId(token))
-                    .orElseThrow(EntityNotFoundException::new);
+            User user = userService.findUserById(jwtService.getUserId(token));
 
             if (!jwtService.isTokenExpired(token)) {
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken

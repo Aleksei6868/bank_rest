@@ -1,5 +1,6 @@
 package ru.gorshkov.bank_rest.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -21,6 +22,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -33,6 +35,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@ToString(exclude = {"cards"})
 @Table(name = "users")
 public class User implements UserDetails {
 
@@ -43,7 +46,7 @@ public class User implements UserDetails {
 
     @Column(name = "first_name", length = 100)
     @Size(max = 100, message = "Фамилия не может превышать 100 символов")
-    @Pattern(regexp = "^[а-яА-Яa-zA-Z\\s-]*$", message = "Фамилия может содержать только буквы, пробелы и дефис")
+    @Pattern(regexp = "^[а-яА-ЯёЁa-zA-Z\\s-]*$", message = "Фамилия может содержать только буквы, пробелы и дефис")
     private String firstName;
 
     @Column(name = "last_name")
@@ -57,11 +60,11 @@ public class User implements UserDetails {
     private String login;
 
     @Column(name = "password", nullable = false)
-    @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])[a-zA-Z0-9]{6,}$",
-            message = "Пароль должен содержать минимум 6 символов, одну цифру, одну заглавную и одну строчную латинскую букву")
+    @Size(min = 6)
     private String password;
 
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Card> cards;
 
     @Enumerated(EnumType.STRING)
@@ -69,7 +72,6 @@ public class User implements UserDetails {
     @CollectionTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"))
     @Column(name = "role")
-    @NotEmpty(message = "User must have at least one role")
     private List<Roles> roles;
 
     @Override

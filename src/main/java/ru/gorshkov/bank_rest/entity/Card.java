@@ -16,9 +16,11 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.jspecify.annotations.NonNull;
 import ru.gorshkov.bank_rest.entity.enums.CardStatuses;
 import ru.gorshkov.bank_rest.util.CardNumberConverter;
@@ -31,6 +33,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@ToString(exclude = {"owner"})
 @Table(name = "cards")
 public class Card implements Serializable {
 
@@ -53,7 +56,6 @@ public class Card implements Serializable {
 
     @Column(name = "balance", nullable = false)
     @DecimalMin(value = "0", message = "Баланс не может быть отрицательным")
-    @NotBlank(message = "Баланс не может быть null")
     private BigDecimal balance;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -69,6 +71,4 @@ public class Card implements Serializable {
     public boolean isNotExpired() {
         return LocalDate.now().isBefore(expiryDate);
     }
-
-
 }

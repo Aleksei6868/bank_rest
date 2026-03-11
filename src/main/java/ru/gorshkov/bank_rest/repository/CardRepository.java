@@ -1,5 +1,6 @@
 package ru.gorshkov.bank_rest.repository;
 
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -41,5 +42,7 @@ public interface CardRepository extends JpaRepository<Card, Long> {
 
 
     void deleteByCardNumber(String cardNumber);
+
+    boolean existsByCardNumber(String cardNumber);
 }
 
