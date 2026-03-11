@@ -44,7 +44,6 @@ public class CardServiceImpl implements CardService {
     private final CardRepository cardRepository;
     private final UserRepository userRepository;
     private final CardMapper cardMapper;
-    private final CardNumberConverter cardNumberConverter;
 
     @Override
     @Transactional(readOnly = true)

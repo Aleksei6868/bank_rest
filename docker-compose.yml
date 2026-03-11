@@ -23,28 +23,32 @@ services:
       retries: 5
     restart: unless-stopped
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bankcards-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bankcards
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
 
-  # app:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   container_name: bankcards-app
-  #   environment:
-  #     SPRING_PROFILES_ACTIVE: docker
-  #     SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bankcards
-  #     SPRING_DATASOURCE_USERNAME: postgres
-  #     SPRING_DATASOURCE_PASSWORD: postgres
-  #     JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
-  #   ports:
-  #     - "8080:8080"
-  #   volumes:
-  #     - ./logs:/app/logs
-  #   networks:
-  #     - bank-network
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
-  #   restart: unless-stopped
+      JWT_SECRET: ${JWT_SECRET:-secretsecretsecretsecretsecretsecretsecretsecret}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600000}
+
+      ENCRYPTION_PASSWORD: ${ENCRYPTION_PASSWORD:-mySecretPassword123}
+      ENCRYPTION_SALT: ${ENCRYPTION_SALT:-myFixedSalt12345678}
+      ENCRYPTION_IV: ${ENCRYPTION_IV:-myFixedIv12345678}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - bank-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
 
 networks:
   bank-network:
@@ -53,14 +57,3 @@ networks:
 volumes:
   postgres_data:
     driver: local
-  pgadmin_data:
-    driver: local
-
-# docker-compose.yml — определяет сервисы для разработки и тестирования.
-#
-#Что нужно сделать:
-#  - Настроить сервисы для:
-#      - PostgreSQL (или MySQL) с начальной базой.
-#      - Приложения Spring Boot (если нужно).
-#  - Открыть нужные порты (например, 5432, 8080).
-#  - Настроить volume для хранения данных БД.

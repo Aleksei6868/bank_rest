@@ -39,9 +39,6 @@ spring:
     paths-to-match: /**
     persist-authorization: true
 
-
-
-
 jwt:
   secret: "secretsecretsecretsecretsecretsecretsecretsecret"
   expiration: 3600000
@@ -51,27 +48,11 @@ server:
   servlet:
     context-path: /bank
 
-jasypt:
-  encryptor:
-    password: mySecretPassword123
-    algorithm: PBEWithMD5AndDES
-    key-obtention-iterations: 1000
-    pool-size: 1
-    string-output-type: base64
 
-logging:
-  level:
-    org.springframework: DEBUG
-    org.springdoc: DEBUG
-    ru.gorshkov.bank_rest: DEBUG
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
-    org.springframework.transaction: DEBUG
-    org.springframework.orm.jpa: DEBUG
-  file:
-    name: logs/application.log
-    path: logs
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
-    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+encryption:
+  password: mySecretPassword123
+  salt: mySecretSalt
+  iv: mySecretSaltIv
+
+
 

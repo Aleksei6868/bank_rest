@@ -62,7 +62,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "HAihvFFfalDIVXHqIFPaxn0VdL2IuxnAedYGF4iAA6BjyWiiSNM7Fv7ZB9wON0Sm09PkzdPGLoFbkQqU12TQRg==" }
+              - column: { name: card_number, value: "4k/uGE0sS96Zo4NROMpCf68i6Hw/ypnA" }
               - column: { name: expiry_date, valueDate: "2028-12-31" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 15000.00 }
@@ -71,7 +71,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "vM3Lyyt4nPtQ34GMQzGS4EU9vA/iYyRsE7VFV2kVphx1dkKfOTKukszJstAvtC9YAzNXaGC9l8VZRhpTfVv+uQ==" }
+              - column: { name: card_number, value: "BTYC/+5GF9iMt+T6EGIEYdmUngav+8ek" }
               - column: { name: expiry_date, valueDate: "2029-06-30" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 5000.00 }
@@ -81,7 +81,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "r6YrTDgv1/uqrcMML740RuOep0ytQzCK6G2zWyfGduzzycLrLy017yOa6j0KE+CoCOhoSNxctYQkqZtLbTgfQg==" }
+              - column: { name: card_number, value: "hDAlfHmJr/v9tYVaqYsPOZd6E3xkjPfx" }
               - column: { name: expiry_date, valueDate: "2027-03-15" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 25000.00 }
@@ -90,7 +90,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "9IEznjdB/N5mewV9uMJMknrNWXFNy8sJYbjqBoIkLy4A6/slt/S/tredyisI216X20ZoyhJj3XR1wmRoRei/0Q==" }
+              - column: { name: card_number, value: "+CUMVFbD5F3MoCRWGYgnrb8RHHrcO5ov" }
               - column: { name: expiry_date, valueDate: "2027-06-30" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 1500.50 }
@@ -99,7 +99,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "W9ojY1RbLuWxXTt0rVgbV9nkCCBwN/mFFqZu9JIenKaE89t2OiOJh2YD69fxbv9/SiTwRcM0ZDflPPNq6PJ19w==" }
+              - column: { name: card_number, value: "NqRvka3tnujMcySZZAbpSfUev9DOGkDf" }
               - column: { name: expiry_date, valueDate: "2023-01-01" }
               - column: { name: status,      value: "EXPIRED" }
               - column: { name: balance,     valueNumeric: 0.00 }
@@ -109,7 +109,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "ioRbEvmtU8QyIN6z/bzg/kK2WE7pSqYIvoN8VKx2tnEYXioAeqtVOlioOWcKRMz3C+ti6lw5uvJorPAaCFyZTg==" }
+              - column: { name: card_number, value: "3zbYTxfhku8aKM0KAG7YlttpqXlS8ZnA" }
               - column: { name: expiry_date, valueDate: "2030-01-01" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 50000.00 }
@@ -118,7 +118,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "MfktGJsOa/7KpPiS074aQ0s0xUqmr1mnre5R31hTeR/nuiWhwNeC7LrXjNtzKg5zqzqgYICgMmzC5lLVXf5ocQ==" }
+              - column: { name: card_number, value: "x/RetZNh0J1uwi7hooy8/m2b+55u8Pvq" }
               - column: { name: expiry_date, valueDate: "2028-09-09" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 7500.00 }
@@ -127,7 +127,7 @@ databaseChangeLog:
         - insert:
             tableName: cards
             columns:
-              - column: { name: card_number, value: "xDu1YsJZZHWa2gbzIawNYRcqIlz2J7UCWl3zpBNsaTY0rdUHhQfxI9myPae+cjHO7u19EscVfuqG939dw7XQkQ==" }
+              - column: { name: card_number, value: "G7CbNxEgEEIZqgEN+4tHED3E1NNymPUR" }
               - column: { name: expiry_date, valueDate: "2026-12-31" }
               - column: { name: status,      value: "ACTIVE" }
               - column: { name: balance,     valueNumeric: 3000.00 }
