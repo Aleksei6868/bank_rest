@@ -129,7 +129,7 @@ public class CardController {
             @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "404", description = "Карта не найдена")
     })
-    public ResponseEntity<ResponseBalanceDto> getBalance (
+    public ResponseEntity<ResponseBalanceDto> getBalance(
             @Parameter(hidden = true) @AuthenticationPrincipal UserDetails userDetails,
             @Valid @RequestBody CardRequestDto cardRequestDto) {
         Long userId = ((User) userDetails).getId();
@@ -164,7 +164,7 @@ public class CardController {
             @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "404", description = "Карта не найдена")
     })
-    public ResponseEntity<Void> deleteCardByCardNumber (@Valid @RequestBody CardRequestDto cardRequestDto) {
+    public ResponseEntity<Void> deleteCardByCardNumber(@Valid @RequestBody CardRequestDto cardRequestDto) {
         cardService.deleteCardByCardNumber(cardRequestDto);
         return ResponseEntity.noContent().build();
     }
@@ -182,7 +182,7 @@ public class CardController {
             @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "404", description = "Карта не найдена")
     })
-    public ResponseEntity<ResponseCardForAdminDto> updateCard (@Valid @RequestBody UpdateCardDto updateCardDto) {
+    public ResponseEntity<ResponseCardForAdminDto> updateCard(@Valid @RequestBody UpdateCardDto updateCardDto) {
         return ResponseEntity.ok(cardService.updateCard(updateCardDto));
     }
 }

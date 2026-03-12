@@ -1,6 +1,5 @@
 package ru.gorshkov.bank_rest.security.jwt;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,9 +12,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import ru.gorshkov.bank_rest.entity.User;
-import ru.gorshkov.bank_rest.repository.UserRepository;
 import ru.gorshkov.bank_rest.service.UserService;
-
 import java.io.IOException;
 
 @Slf4j

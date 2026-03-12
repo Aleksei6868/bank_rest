@@ -27,9 +27,7 @@ databaseChangeLog:
               - column: { name: login,      value: "maria" }
               - column: { name: password,   value: "$2a$12$qQpQrPvX0zOy8kQlQpQrPvX0zOy8kQlQpQrPvX0zOy8kQlQpQrPvX0zO" }
 
-        # =============================================
-        # 4. РОЛИ ПОЛЬЗОВАТЕЛЕЙ
-        # =============================================
+
         - insert:
             tableName: user_roles
             columns:
@@ -54,11 +52,7 @@ databaseChangeLog:
               - column: { name: user_id, valueNumeric: 3 }
               - column: { name: role,    value: "USER" }
 
-        # =============================================
-        # 5. КАРТЫ (ЗАШИФРОВАННЫЕ С ТВОИМ ПАРОЛЕМ)
-        # =============================================
 
-        # Карты для Admin (user_id = 1)
         - insert:
             tableName: cards
             columns:
@@ -77,7 +71,6 @@ databaseChangeLog:
               - column: { name: balance,     valueNumeric: 5000.00 }
               - column: { name: user_id,     valueNumeric: 1 }
 
-        # Карты для John (user_id = 2)
         - insert:
             tableName: cards
             columns:
@@ -105,7 +98,6 @@ databaseChangeLog:
               - column: { name: balance,     valueNumeric: 0.00 }
               - column: { name: user_id,     valueNumeric: 2 }
 
-        # Карты для Maria (user_id = 3)
         - insert:
             tableName: cards
             columns:

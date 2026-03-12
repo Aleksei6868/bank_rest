@@ -28,7 +28,6 @@ import ru.gorshkov.bank_rest.mapper.CardMapper;
 import ru.gorshkov.bank_rest.repository.CardRepository;
 import ru.gorshkov.bank_rest.repository.UserRepository;
 import ru.gorshkov.bank_rest.service.CardService;
-import ru.gorshkov.bank_rest.util.CardNumberConverter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -77,11 +76,11 @@ public class CardServiceImpl implements CardService {
     @Override
     @Transactional
     public void deleteCardByCardNumber(CardRequestDto cardRequestDto) {
-        if(cardRequestDto.cardNumber().isEmpty() || cardRequestDto.cardNumber().isBlank()) {
+        if (cardRequestDto.cardNumber().isEmpty() || cardRequestDto.cardNumber().isBlank()) {
             throw new CardNotFoundException("Карта с номером " + cardRequestDto.cardNumber()
                     + " не найдена");
         }
-        if(!cardRepository.existsByCardNumber(cardRequestDto.cardNumber())) {
+        if (!cardRepository.existsByCardNumber(cardRequestDto.cardNumber())) {
             throw new CardNotFoundException("Карта с номером " + cardRequestDto.cardNumber()
                     + " не найдена");
         }
@@ -142,28 +141,20 @@ public class CardServiceImpl implements CardService {
     @Override
     @Transactional
     public TransferResponseDto transferBetweenOwnCards(Long userId, TransferBetweenCardsDto transferBetweenCards) {
-//        User user = userRepository.findByIdWithCards(userId)
-//                .orElseThrow((() -> new UserNotFoundException("Пользователь с " + userId + " не найден")));
-//        Card from = user.getCards()
-//                .stream()
-//                .filter(card -> card.getCardNumber().equals(transferBetweenCards.cardNumberFrom()))
-//                .findFirst()
-//                .orElseThrow(() -> new CardNotFoundException("Карта с номером " + transferBetweenCards.cardNumberFrom()
-//                        + " не найдена"));
-//        Card to = user.getCards()
-//                .stream()
-//                .filter(card -> card.getCardNumber().equals(transferBetweenCards.cardNumberTo()))
-//                .findFirst()
-//                .orElseThrow(() -> new CardNotFoundException(("Карта с номером " + transferBetweenCards.cardNumberTo()
-//                        + " не найдена")));
-
-        Card from = cardRepository.findByCardNumber(cardNumberConverter.convertToDatabaseColumn(transferBetweenCards.cardNumberFrom()))
+        User user = userRepository.findByIdWithCards(userId)
+                .orElseThrow((() -> new UserNotFoundException("Пользователь с " + userId + " не найден")));
+        Card from = user.getCards()
+                .stream()
+                .filter(card -> card.getCardNumber().equals(transferBetweenCards.cardNumberFrom()))
+                .findFirst()
                 .orElseThrow(() -> new CardNotFoundException("Карта с номером " + transferBetweenCards.cardNumberFrom()
                         + " не найдена"));
-
-        Card to = cardRepository.findByCardNumber(cardNumberConverter.convertToDatabaseColumn(transferBetweenCards.cardNumberTo()))
-                .orElseThrow(() -> new CardNotFoundException("Карта с номером " + transferBetweenCards.cardNumberTo()
-                        + " не найдена"));
+        Card to = user.getCards()
+                .stream()
+                .filter(card -> card.getCardNumber().equals(transferBetweenCards.cardNumberTo()))
+                .findFirst()
+                .orElseThrow(() -> new CardNotFoundException(("Карта с номером " + transferBetweenCards.cardNumberTo()
+                        + " не найдена")));
 
         if (!from.isActive() || !to.isActive()) {
             throw new CardNotActiveException("Одна из карт неактивна");

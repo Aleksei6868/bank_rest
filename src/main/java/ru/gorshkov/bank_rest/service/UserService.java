@@ -5,8 +5,6 @@ import ru.gorshkov.bank_rest.dto.ResponseUserDto;
 import ru.gorshkov.bank_rest.dto.UpdateUserDto;
 import ru.gorshkov.bank_rest.entity.User;
 
-import java.util.Optional;
-
 public interface UserService {
     void createUser(CreateUserDto createUserDto);
 

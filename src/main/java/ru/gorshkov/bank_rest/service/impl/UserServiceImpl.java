@@ -14,7 +14,6 @@ import ru.gorshkov.bank_rest.exception.customExceptions.UserNotFoundException;
 import ru.gorshkov.bank_rest.mapper.UserMapper;
 import ru.gorshkov.bank_rest.repository.UserRepository;
 import ru.gorshkov.bank_rest.service.UserService;
-
 import java.util.List;
 import java.util.Optional;
 
